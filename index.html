@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Network</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black background */
+            color: #fff; /* White text */
+        }
+ 
+        /* Auth Container */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+ 
+        .auth-container .container {
+            background-color: #333; /* Dark gray */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+ 
+        .auth-container .container h2 {
+            margin-bottom: 20px;
+            color: #0077b5; /* LinkedIn blue */
+        }
+ 
+        .auth-container .container input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #444; /* Darker gray */
+            color: #fff; /* White text */
+        }
+ 
+        .auth-container .container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0077b5;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+ 
+        .auth-container .container button:hover {
+            background-color: #005f8d;
+        }
+ 
+        .auth-container .toggle-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+ 
+        .auth-container .toggle-buttons button {
+            width: 48%;
+            padding: 10px;
+            background-color: #444; /* Darker gray */
+            color: #fff; /* White text */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+ 
+        .auth-container .toggle-buttons button.active {
+            background-color: #0077b5;
+            color: #fff;
+        }
+ 
+        .auth-container .form-section {
+            display: none;
+        }
+ 
+        .auth-container .form-section.active {
+            display: block;
+        }
+ 
+        /* Dashboard Styles */
+        .dashboard {
+            display: none; /* Initially hidden */
+        }
+ 
+        .header {
+            background-color: #0077b5; /* LinkedIn blue */
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+ 
+        .header img {
+            height: 50px; /* Logo size */
+        }
+ 
+        .header .search-bar {
+            flex: 1;
+            margin: 0 20px;
+        }
+ 
+        .header .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+        }
+ 
+        .header .user-options {
+            display: flex;
+            gap: 20px;
+        }
+ 
+        .header .user-options a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+ 
+        .main-content {
+            margin-top: 20px;
+            padding: 20px;
+        }
+ 
+        .post-section {
+            background-color: #333; /* Dark gray */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+ 
+        .post-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            margin-bottom: 10px;
+            background-color: #444; /* Darker gray */
+            color: #fff; /* White text */
+        }
+ 
+        .post-section .file-upload {
+            margin-bottom: 10px;
+        }
+ 
+        .post-section .file-upload input[type="file"] {
+            display: none;
+        }
+ 
+        .post-section .file-upload label {
+            background-color: #0077b5;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+        }
+ 
+        .post-section .file-upload label:hover {
+            background-color: #005f8d;
+        }
+ 
+        .post-section button {
+            background-color: #0077b5;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+ 
+        .post-section button:hover {
+            background-color: #005f8d;
+        }
+ 
+        .posts-container {
+            margin-top: 20px;
+        }
+ 
+        .post {
+            background-color: #333; /* Dark gray */
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+ 
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+ 
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+ 
+        .post-header .post-info h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #fff; /* White text */
+        }
+ 
+        .post-header .post-info p {
+            margin: 0;
+            font-size: 12px;
+            color: #ccc; /* Light gray text */
+        }
+ 
+        .post-content {
+            margin-top: 10px;
+        }
+ 
+        .post-content img,
+        .post-content video {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+ 
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+ 
+        .post-actions button {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+ 
+        .post-actions button:hover {
+            color: #0077b5;
+        }
+ 
+        .comments-section {
+            margin-top: 10px;
+        }
+ 
+        .comments-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            margin-bottom: 10px;
+            background-color: #444; /* Darker gray */
+            color: #fff; /* White text */
+        }
+ 
+        .comments-section button {
+            background-color: #0077b5;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+ 
+        .comments-section button:hover {
+            background-color: #005f8d;
+        }
+ 
+        .comments-list {
+            margin-top: 10px;
+        }
+ 
+        .comment {
+            background-color: #444; /* Darker gray */
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+ 
+        .comment p {
+            margin: 0;
+        }
+ 
+        /* Profile Page Styles */
+        .profile-page {
+            display: none; /* Initially hidden */
+        }
+ 
+        .profile-header {
+            background-color: #0077b5;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+ 
+        .profile-header .cover-photo {
+            width: 100%;
+            height: 200px;
+            background-color: #444; /* Darker gray */
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+ 
+        .profile-header .cover-photo input[type="file"] {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+        }
+ 
+        .profile-header .profile-picture {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+ 
+        .profile-header .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+ 
+        .profile-header .profile-picture input[type="file"] {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+ 
+        .profile-details {
+            margin-top: 70px;
+            text-align: center;
+        }
+ 
+        .profile-details h2 {
+            margin: 10px 0;
+            color: #0077b5;
+        }
+ 
+        .profile-details p {
+            margin: 5px 0;
+            color: #666;
+        }
+ 
+        .profile-posts-container {
+            margin-top: 20px;
+        }
+ 
+        /* My Network Page Styles */
+        .network-page {
+            display: none; /* Initially hidden */
+        }
+ 
+        .network-container {
+            background-color: #333; /* Dark gray */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            text-align: center;
+        }
+ 
+        .network-container h2 {
+            margin-bottom: 10px;
+            color: #0077b5; /* LinkedIn blue */
+        }
+ 
+        .network-container p {
+            margin: 0;
+            color: #ccc; /* Light gray text */
+        }
+ 
+        /* Back Text */
+        .back-text {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+ 
+        .back-text:hover {
+            text-decoration: underline;
+        }
+ 
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .header .user-options {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Container (Login/Signup) -->
+    <div class="auth-container">
+        <div class="container">
+            <!-- Toggle Buttons for Login and Signup -->
+            <div class="toggle-buttons">
+                <button id="loginBtn" class="active">Login</button>
+                <button id="signupBtn">Sign Up</button>
+            </div>
+ 
+            <!-- Login Form -->
+            <div id="loginForm" class="form-section active">
+                <h2>Sign In</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button onclick="login()">Sign In</button>
+            </div>
+ 
+            <!-- Signup Form -->
+            <div id="signupForm" class="form-section">
+                <h2>Sign Up</h2>
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button onclick="signup()">Sign Up</button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Dashboard (Initially Hidden) -->
+    <div class="dashboard">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="https://images.app.goo.gl/brdX6yfBejGTubZ39" alt="Logo">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="user-options">
+                <a href="#" onclick="showDashboard()"><span>🏠</span>Home</a>
+                <a href="#" onclick="showNetworkPage()"><span>🌐</span>My Network</a>
+                <a href="#" onclick="showProfilePage()"><span>👤</span>Profile</a>
+                <a href="#" onclick="logout()"><span>🚪</span>Logout</a>
+            </div>
+        </div>
+ 
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Post Creation Section -->
+            <div class="post-section">
+                <h2>What do you want to talk about?</h2>
+                <textarea id="postInput" rows="4" placeholder="Share your thoughts..."></textarea>
+ 
+                <!-- Picture Upload -->
+                <div class="file-upload">
+                    <label for="imageUpload">📷 Upload Picture</label>
+                    <input type="file" id="imageUpload" accept="image/*" onchange="handleFileUpload(event, 'image')">
+                </div>
+ 
+                <!-- Video Upload -->
+                <div class="file-upload">
+                    <label for="videoUpload">🎥 Upload Video</label>
+                    <input type="file" id="videoUpload" accept="video/*" onchange="handleFileUpload(event, 'video')">
+                </div>
+ 
+                <button onclick="createPost()">Post</button>
+            </div>
+ 
+            <!-- Posts Display Section -->
+            <div class="posts-container" id="postsContainer">
+                <!-- Posts will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Profile Page (Initially Hidden) -->
+    <div class="profile-page">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="https://images.app.goo.gl/brdX6yfBejGTubZ39" alt="Logo">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="user-options">
+                <a href="#" onclick="showDashboard()"><span>🏠</span>Home</a>
+                <a href="#" onclick="showNetworkPage()"><span>🌐</span>My Network</a>
+                <a href="#" onclick="showProfilePage()"><span>👤</span>Profile</a>
+                <a href="#" onclick="logout()"><span>🚪</span>Logout</a>
+            </div>
+        </div>
+ 
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="cover-photo">
+                <input type="file" id="coverPhotoInput" accept="image/*" onchange="updateCoverPhoto(event)">
+            </div>
+            <div class="profile-picture">
+                <img id="profilePicture" src="https://via.placeholder.com/100" alt="Profile Picture">
+                <input type="file" id="profilePictureInput" accept="image/*" onchange="updateProfilePicture(event)">
+            </div>
+        </div>
+ 
+        <!-- Profile Details -->
+        <div class="profile-details">
+            <h2 id="profileName">John Doe</h2>
+            <p id="profileEmail">john.doe@example.com</p>
+        </div>
+ 
+        <!-- Profile Posts Section -->
+        <div class="profile-posts-container" id="profilePostsContainer">
+            <!-- User's posts will be dynamically added here -->
+        </div>
+    </div>
+ 
+    <!-- My Network Page (Initially Hidden) -->
+    <div class="network-page">
+        <!-- Header Section -->
+        <div class="header">
+            <img src="https://images.app.goo.gl/brdX6yfBejGTubZ39" alt="Logo">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="user-options">
+                <a href="#" onclick="showDashboard()"><span>🏠</span>Home</a>
+                <a href="#" onclick="showNetworkPage()"><span>🌐</span>My Network</a>
+                <a href="#" onclick="showProfilePage()"><span>👤</span>Profile</a>
+                <a href="#" onclick="logout()"><span>🚪</span>Logout</a>
+            </div>
+        </div>
+ 
+        <!-- My Network Content -->
+        <div class="main-content">
+            <div class="network-container">
+                <h2>Your Connections</h2>
+                <p>You haven't connected with anyone yet. Start growing your network.</p>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        // JavaScript to toggle between Login and Signup forms
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+ 
+        loginBtn.addEventListener('click', () => {
+            loginBtn.classList.add('active');
+            signupBtn.classList.remove('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+        });
+ 
+        signupBtn.addEventListener('click', () => {
+            signupBtn.classList.add('active');
+            loginBtn.classList.remove('active');
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+        });
+ 
+        // Simulate login and signup
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+ 
+            if (email && password) {
+                alert('Login successful!');
+                showDashboard();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+ 
+        function signup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+ 
+            if (name && email && password) {
+                alert('Signup successful!');
+                showDashboard();
+                document.getElementById('profileName').textContent = name;
+                document.getElementById('profileEmail').textContent = email;
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+ 
+        function showDashboard() {
+            document.querySelector('.auth-container').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'block';
+            document.querySelector('.profile-page').style.display = 'none';
+            document.querySelector('.network-page').style.display = 'none';
+        }
+ 
+        function showProfilePage() {
+            document.querySelector('.auth-container').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'none';
+            document.querySelector('.profile-page').style.display = 'block';
+            document.querySelector('.network-page').style.display = 'none';
+        }
+ 
+        function showNetworkPage() {
+            document.querySelector('.auth-container').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'none';
+            document.querySelector('.profile-page').style.display = 'none';
+            document.querySelector('.network-page').style.display = 'block';
+        }
+ 
+        function logout() {
+            document.querySelector('.dashboard').style.display = 'none';
+            document.querySelector('.profile-page').style.display = 'none';
+            document.querySelector('.network-page').style.display = 'none';
+            document.querySelector('.auth-container').style.display = 'flex';
+        }
+ 
+        // Function to handle file upload
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    if (type === 'image') {
+                        document.getElementById('imagePreview').src = e.target.result;
+                    } else if (type === 'video') {
+                        document.getElementById('videoPreview').src = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+ 
+        // Function to create a new post
+        function createPost() {
+            const postInput = document.getElementById('postInput');
+            const postText = postInput.value.trim();
+ 
+            if (postText === '' && !document.getElementById('imageUpload').files[0] && !document.getElementById('videoUpload').files[0]) {
+                alert('Please write something or upload a picture/video before posting!');
+                return;
+            }
+ 
+            // Create a new post element
+            const postElement = document.createElement('div');
+            postElement.className = 'post';
+ 
+            // Post header (profile picture, name, and date)
+            const postHeader = document.createElement('div');
+            postHeader.className = 'post-header';
+ 
+            const profilePicture = document.createElement('img');
+            profilePicture.src = document.getElementById('profilePicture').src; // Use profile picture from profile page
+            postHeader.appendChild(profilePicture);
+ 
+            const postInfo = document.createElement('div');
+            postInfo.className = 'post-info';
+ 
+            const userName = document.createElement('h3');
+            userName.textContent = document.getElementById('profileName').textContent; // Use name from profile page
+            postInfo.appendChild(userName);
+ 
+            const postDate = document.createElement('p');
+            postDate.textContent = new Date().toLocaleDateString(); // Add current date
+            postInfo.appendChild(postDate);
+ 
+            postHeader.appendChild(postInfo);
+            postElement.appendChild(postHeader);
+ 
+            // Post content
+            const postContent = document.createElement('div');
+            postContent.className = 'post-content';
+ 
+            if (postText) {
+                const postTextElement = document.createElement('p');
+                postTextElement.textContent = postText;
+                postContent.appendChild(postTextElement);
+            }
+ 
+            // Add image if uploaded
+            const imageFile = document.getElementById('imageUpload').files[0];
+            if (imageFile) {
+                const imageElement = document.createElement('img');
+                imageElement.src = URL.createObjectURL(imageFile);
+                postContent.appendChild(imageElement);
+            }
+ 
+            // Add video if uploaded
+            const videoFile = document.getElementById('videoUpload').files[0];
+            if (videoFile) {
+                const videoElement = document.createElement('video');
+                videoElement.src = URL.createObjectURL(videoFile);
+                videoElement.controls = true;
+                postContent.appendChild(videoElement);
+            }
+ 
+            postElement.appendChild(postContent);
+ 
+            // Post actions (like and comment)
+            const postActions = document.createElement('div');
+            postActions.className = 'post-actions';
+ 
+            const likeButton = document.createElement('button');
+            likeButton.innerHTML = '👍 Like';
+            likeButton.onclick = function () {
+                alert('You liked this post!');
+            };
+            postActions.appendChild(likeButton);
+ 
+            const commentButton = document.createElement('button');
+            commentButton.innerHTML = '💬 Comment';
+            commentButton.onclick = function () {
+                const commentSection = postElement.querySelector('.comments-section');
+                commentSection.style.display = commentSection.style.display === 'none' ? 'block' : 'none';
+            };
+            postActions.appendChild(commentButton);
+ 
+            postElement.appendChild(postActions);
+ 
+            // Comments section
+            const commentsSection = document.createElement('div');
+            commentsSection.className = 'comments-section';
+            commentsSection.style.display = 'none';
+ 
+            const commentInput = document.createElement('textarea');
+            commentInput.placeholder = 'Write a comment...';
+            commentsSection.appendChild(commentInput);
+ 
+            const commentButtonPost = document.createElement('button');
+            commentButtonPost.textContent = 'Post Comment';
+            commentButtonPost.onclick = function () {
+                const commentText = commentInput.value.trim();
+                if (commentText) {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = 'comment';
+                    commentElement.innerHTML = `<p><strong>${document.getElementById('profileName').textContent}:</strong> ${commentText}</p>`;
+                    const commentsList = postElement.querySelector('.comments-list');
+                    commentsList.appendChild(commentElement);
+                    commentInput.value = '';
+                }
+            };
+            commentsSection.appendChild(commentButtonPost);
+ 
+            const commentsList = document.createElement('div');
+            commentsList.className = 'comments-list';
+            commentsSection.appendChild(commentsList);
+ 
+            postElement.appendChild(commentsSection);
+ 
+            // Add the new post to the posts container
+            const postsContainer = document.getElementById('postsContainer');
+            postsContainer.prepend(postElement); // Add new post at the top
+ 
+            // Add the new post to the profile posts container
+            const profilePostsContainer = document.getElementById('profilePostsContainer');
+            const profilePostElement = postElement.cloneNode(true); // Clone the post element
+            profilePostsContainer.prepend(profilePostElement); // Add new post at the top
+ 
+            // Clear the input field and file inputs
+            postInput.value = '';
+            document.getElementById('imageUpload').value = '';
+            document.getElementById('videoUpload').value = '';
+        }
+ 
+        // Function to update profile picture
+        function updateProfilePicture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('profilePicture').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+ 
+        // Function to update cover photo
+        function updateCoverPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.querySelector('.cover-photo').style.backgroundImage = `url(${e.target.result})`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
